@@ -107,3 +107,6 @@ main.cantina input[type="number"] {
     margin: 0;
   }
 }
+header.voltar {
+    text-decoration: none;
+}
