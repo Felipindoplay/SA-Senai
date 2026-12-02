@@ -46,9 +46,8 @@ function Retirar(){
 };
 // Funções
 function lerBanco() {
-  if (localStorage.getItem('banco') === null) {gravarBanco(DADOS_INICIAIS);}
-  return JSON.parse(localStorage.getItem('banco'));
-}
+  if (localStorage.getItem('banco') === null){gravarBanco(DADOS_INICIAIS);}
+  return JSON.parse(localStorage.getItem('banco'));}
 
 function gravarBanco(banco) {localStorage.setItem('banco', JSON.stringify(banco));}
 
