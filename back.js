@@ -1,8 +1,6 @@
 //Variaveis
-const dataAtual = new Date().toLocaleDateString('pt-BR');
-let R;
-let DADOS_INICIAIS = {
-  //Banco de Dados
+const dataAtual = new Date().toLocaleDateString('pt-BR'); //pega dia de hoje
+let DADOS_INICIAIS = { // cria banco de dados inicial
 alunos: [
     { cpf: '19283746501', nome: 'João Pereira', ficha: 0, dataRetirada: 0},
     { cpf: '98765432109', nome: 'Maria Schmitt', ficha: 0, dataRetirada: 0},
@@ -15,53 +13,38 @@ alunos: [
     { cpf: '22233344455', nome: 'Roberto Alves', ficha: 0, dataRetirada: 0},
     { cpf: '66677788899', nome: 'Camila Rocha', ficha: 0, dataRetirada: 0}
   ],
-verificacao: [
-    { darFicha: 0 }
-  ]
+FichaDada: "string" //valor para verificações
 };
-let banco = lerBanco()
-let Alunos = banco.alunos
-let dataRetirada = Alunos[index].dataRetirada
-let dataFichaDefinida = banco.verificacao[index].darFicha
-//Função dar Ficha
-function darFichas(){
-  verificacao(1, dataRetirada, dataAtual, dataAtual, dataFichaDefinida)
-  if(R == true){return console.log("Tentativa de Definição Dupla!")}
+let banco = lerBanco() //cria/define banco
+let Alunos = banco.alunos //variavel alunos
+let dataFichaDefinida = banco.fichaDada // variavel da data da ficha definida
+let dataRetirada = Alunos
+function darFichas(){ //Função dar Ficha
+  if(dataFichaDefinida == dataAtual){return console.log("Tentativa de Definição Dupla!")}
   for(let index = 0; index < Alunos.length; index++){
-    lerBanco()
-    Alunos[index].ficha = 1
-  };
+    Alunos[index].ficha = 1 };
     dataFichaDefinida = dataAtual
     gravarBanco(banco)
-    console.log("Fichas definidas com sucesso");
-    };
+    console.log("Fichas definidas com sucesso"); };
 //função Retirar
 function Retirar(){
-  //variaveis
   event.preventDefault()//interrompe recarregamento
-  let Input = document.getElementById('cpfPlaced').value
-  //verificação
-  if(dataRetirada == dataAtual){return console.log("Tentativa de Retirada dupla!")}
+  let Input = document.getElementById('cpfPlaced').value // pega input do usuario
+  if(dataRetirada == dataAtual){return console.log("Tentativa de Retirada dupla!")}//verificação
   for(let index = 0; index < Alunos.length; index++){
     cpf = Alunos[index].cpf
     if(Input == cpf){
       if(Alunos[index].ficha == 1){
         Alunos[index].ficha = 0;
-        dataRetirada = dataAtual;
+        dataRetirada[index].dataRetirada = dataAtual;
         gravarBanco(banco)
-        console.log("Ficha Retirada com sucesso");
-      }
+        return(console.log("Ficha Retirada com sucesso"));}
       return(console.log("Aluno sem Ficha"))
     }
   }
   console.log("Cpf Inválido")
 };
 // Funções
-function verificacao(Modo, V1, V2, V3, V4) {
-  //Modo = Modo que vai ser utilizado. V1 - V4 = Valores a serem Utilizados. R = Mensagem do Return
-  if(Modo==1){
-    if(V1 == V2 || V3 == V4){R = true}}
-}
 function lerBanco() {
   if (localStorage.getItem('banco') === null) {gravarBanco(DADOS_INICIAIS);}
   return JSON.parse(localStorage.getItem('banco'));
