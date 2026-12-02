@@ -117,13 +117,13 @@ main.cantina input[type="number"] {
     top: 100px;
     left: 100px;
 }
-.mensagem.sucesso{
+main.prof.mensagem.sucesso, main.cantina.mensagem.sucesso{
     background: #e7f5ea;
     border: 1px solid #c8e6c9;
     padding: 11px 14px;
     color: var(--sucesso);
 }
-.mensagem.erro{
+main.cantina.mensagem.erro, main.prof.mensagem.erro{
     background: #ffebee;
     border: 1px solid #ffcdd2;
     padding: 11px 14px;
