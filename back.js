@@ -20,29 +20,29 @@ let Alunos = banco.alunos //variavel alunos
 let dataFichaDefinida = banco.fichaDada // variavel da data da ficha definida
 let dataRetirada = Alunos
 function darFichas(){ //Função dar Ficha
-  if(dataFichaDefinida == dataAtual){return console.log("Tentativa de Definição Dupla!")}
+  if(dataFichaDefinida == dataAtual){return (Mensagem("Tentativa de Definição Dupla!", "erro"))}//verificação
   for(let index = 0; index < Alunos.length; index++){
     Alunos[index].ficha = 1 };
     dataFichaDefinida = dataAtual
     gravarBanco(banco)
-    console.log("Fichas definidas com sucesso"); };
+    Mensagem("Fichas definidas com sucesso", "sucesso"); };
 //função Retirar
 function Retirar(){
   event.preventDefault()//interrompe recarregamento
   let Input = document.getElementById('cpfPlaced').value // pega input do usuario
-  if(dataRetirada == dataAtual){return console.log("Tentativa de Retirada dupla!")}//verificação
   for(let index = 0; index < Alunos.length; index++){
     cpf = Alunos[index].cpf
     if(Input == cpf){
       if(Alunos[index].ficha == 1){
+        if(dataRetirada == dataAtual){return (Mensagem("Tentativa de Retirada dupla!", "erro"))}//verificação
         Alunos[index].ficha = 0;
         dataRetirada[index].dataRetirada = dataAtual;
         gravarBanco(banco)
-        return(console.log("Ficha Retirada com sucesso"));}
-      return(console.log("Aluno sem Ficha"))
+        return(Mensagem("Ficha Retirada com sucesso", "sucesso"));}
+      return(Mensagem("Aluno sem Ficha", "erro"))
     }
   }
-  console.log("Cpf Inválido")
+  return(Mensagem("Cpf Inválido", "erro"))
 };
 // Funções
 function lerBanco() {
@@ -52,3 +52,9 @@ function lerBanco() {
 function gravarBanco(banco) {localStorage.setItem('banco', JSON.stringify(banco));}
 
 function resetBanco() {localStorage.setItem('banco', JSON.stringify(DADOS_INICIAIS));}
+
+function Mensagem(texto, tipo) {
+  const mensagem = document.getElementById("mensagem");
+  mensagem.textContent = texto;
+  mensagem.className = "mensagem " + tipo;
+}
